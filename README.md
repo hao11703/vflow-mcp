@@ -1,5 +1,7 @@
 # vflow-mcp
 
+[![vflow-mcp MCP server](https://glama.ai/mcp/servers/hao11703/vflow-mcp/badges/score.svg)](https://glama.ai/mcp/servers/hao11703/vflow-mcp)
+
 Zero-API-key **Model Context Protocol (MCP) server** & **CLI** for [vflow.live](https://vflow.live/) — query **15,171 verified playable AI video prompts**, convert cross-model syntax, compute ComfyUI `8n+1`/`4n+1` frame counts, and search **145 open-source AI video tools & 133 coding-agent skills**.
 
 - **Zero API keys, zero login, zero dependencies** (Node.js ≥ 18)
