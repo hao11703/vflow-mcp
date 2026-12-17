@@ -1,0 +1,41 @@
+{
+  "name": "vflow-mcp",
+  "version": "1.0.0",
+  "description": "Zero-API-key MCP server & CLI to search 15,171 verified playable AI video prompts, convert cross-model syntax, calculate ComfyUI 8n+1/4n+1 frames, and discover 278 open-source video tools & agent skills via vflow.live.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://vflow.live/mcp/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hao11703/vflow-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-video",
+    "prompts",
+    "sora-2",
+    "veo-3",
+    "kling",
+    "seedance",
+    "wan-3",
+    "ltx-2-5",
+    "comfyui",
+    "vflow"
+  ],
+  "bin": {
+    "vflow-mcp": "./bin/vflow-mcp.mjs",
+    "vflow-prompts": "./bin/vflow-prompts.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "README.md",
+    "LICENSE",
+    "smithery.yaml",
+    "glama.json"
+  ]
+}
