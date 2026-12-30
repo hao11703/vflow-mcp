@@ -514,6 +514,7 @@
       </div>
       <div class="ftr">
         <a href="${ORIGIN}/browse/" target="_blank" rel="noopener">Browse 15.7k ↗</a>
+        <a href="${ORIGIN}/tools/prompt-builder/" target="_blank" rel="noopener">Prompt Builder ↗</a>
         <a href="${ORIGIN}/arena/" target="_blank" rel="noopener">Blind Arena ↗</a>
         <a href="${ORIGIN}/2026-awards/" target="_blank" rel="noopener">2026 Report ↗</a>
         <a href="${ORIGIN}/ko/" target="_blank" rel="noopener">한국어</a>

@@ -102,8 +102,11 @@ npx -y --package=github:hao11703/vflow-mcp vflow-prompts tools "comfyui" --no-ke
 
 - **AI Video Blind Arena (Guess the Model)**: https://vflow.live/arena/
 - **2026 AI Video Prompt Data Report & Top 50 Creators**: https://vflow.live/2026-awards/
+- **Interactive Prompt Builder & Timestamp Shot Sequencer**: https://vflow.live/tools/prompt-builder/
+- **2026 AI Video Models Prompt Cheatsheet (12 Models)**: https://vflow.live/guides/ai-video-models-prompt-cheatsheet-2026/
+- **Kling 4.5 Hub** (https://vflow.live/prompts/kling-4-5/) · **Seedance 2.6 Hub** (https://vflow.live/prompts/seedance-2-6/) · **Fake CCTV Prompt Guide** (https://vflow.live/guides/fake-cctv-ai-video-prompts/)
 - **Cross-Model Prompt Translator**: https://vflow.live/tools/prompt-translator/
-- **Interactive Visual Prompt Builder**: https://vflow.live/generator/
+- **Embeddable Creator Badges & Mini-Widgets**: https://vflow.live/tools/embed/
 - **ComfyUI Frame & VRAM Calculator**: https://vflow.live/tools/comfyui-video-calculator/
 - **ComfyUI Custom Nodes + 5 Downloadable Video Workflows**: https://github.com/hao11703/ComfyUI-vflow-prompts (`comfy node install comfyui-vflow-prompts`)
 - **MCP Documentation**: https://vflow.live/mcp/
