@@ -1,0 +1,179 @@
+{
+  "name": "vflow.live AI Video Prompt Generator (Kling 4.5 / Seedance 2.6 / Wan 3.0)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## vflow.live Zero-Auth AI Video Prompt Pipeline\n\nFetches live verified playable prompts (`featured-prompts.json`) and 24 camera/lighting moves (`camera-glossary.json`) from **vflow.live** ($0, zero API key), then formats a model-tuned prompt for **Kling 4.5**, **Seedance 2.6**, **Wan 3.0**, or **Muse Video 2**.\n\n- Open API & Docs: https://vflow.live/developers/\n- OpenAPI 3.1 Spec: https://vflow.live/openapi.json\n- Multi-Shot Storyboard Compiler: https://vflow.live/tools/storyboard/\n- Visual Camera Glossary (24 Moves): https://vflow.live/tools/camera-glossary/",
+        "height": 260,
+        "width": 520,
+        "color": 4
+      },
+      "id": "vflow-sticky-note-1",
+      "name": "vflow.live Docs",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [180, 40]
+    },
+    {
+      "parameters": {},
+      "id": "vflow-manual-trigger-1",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [200, 360]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "target-model",
+              "name": "target_model",
+              "value": "kling-4-5",
+              "type": "string"
+            },
+            {
+              "id": "keyword",
+              "name": "keyword",
+              "value": "tracking",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "vflow-set-params-2",
+      "name": "Set Target Model & Keyword",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [440, 360]
+    },
+    {
+      "parameters": {
+        "url": "https://vflow.live/api/v1/featured-prompts.json",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "vflow-http-prompts-3",
+      "name": "Fetch vflow Featured Prompts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [700, 260]
+    },
+    {
+      "parameters": {
+        "url": "https://vflow.live/api/v1/camera-glossary.json",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "vflow-http-camera-4",
+      "name": "Fetch vflow Camera Glossary (24 Moves)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [700, 460]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "id": "vflow-merge-5",
+      "name": "Merge Prompts & Camera Glossary",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [960, 360]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Set Target Model & Keyword').first().json;\nconst target = String(cfg.target_model || 'kling-4-5').toLowerCase();\nconst kw = String(cfg.keyword || '').toLowerCase();\n\nconst promptsPayload = $('Fetch vflow Featured Prompts').first().json;\nconst cameraPayload = $('Fetch vflow Camera Glossary (24 Moves)').first().json;\n\nconst prompts = Array.isArray(promptsPayload.prompts) ? promptsPayload.prompts : (Array.isArray(promptsPayload.items) ? promptsPayload.items : []);\nconst moves = Array.isArray(cameraPayload.moves) ? cameraPayload.moves : (Array.isArray(cameraPayload.terms) ? cameraPayload.terms : []);\n\nconst modelNorm = target === 'kling-4-5' ? 'kling' : (target === 'seedance-2-6' ? 'seedance-2-5' : target);\nconst matchedPrompts = prompts.filter((p) => {\n  const mOk = !modelNorm || String(p.model || '').toLowerCase().includes(modelNorm);\n  const kOk = !kw || JSON.stringify(p).toLowerCase().includes(kw);\n  return mOk && kOk;\n});\nconst picked = (matchedPrompts.length ? matchedPrompts : prompts).slice(0, 3);\nconst pickedMove = moves.find((m) => kw && JSON.stringify(m).toLowerCase().includes(kw)) || moves[0] || {};\n\nreturn picked.map((p) => {\n  const basePrompt = String(p.prompt || p.prompt_excerpt || p.title || '').trim();\n  const camPhrase = pickedMove.phrase || pickedMove.copy_phrase || 'smooth 35mm tracking shot';\n  let formatted = basePrompt;\n  if (target === 'ltx-2-5' || target === 'wan-3') {\n    formatted = formatted.replace(/\\b\\d+\\s*s?\\s*[-–]\\s*\\d+\\s*s\\s*[:：]?/gi, ' ').replace(/\\s+/g, ' ').trim();\n  }\n  return {\n    json: {\n      target_model: target,\n      title: p.title || 'Verified Playable AI Video Prompt',\n      formatted_prompt: formatted,\n      camera_cue: camPhrase,\n      negative_prompt: target === 'wan-3' ? 'blurry, deformed hands, flicker, watermark, subtitle text' : null,\n      playable_vflow_url: p.vflow_url || p.url || 'https://vflow.live/browse/',\n      creator_url: p.creator_url || 'https://vflow.live/creators/',\n      tools: {\n        storyboard: 'https://vflow.live/tools/storyboard/',\n        prompt_fixer: 'https://vflow.live/tools/prompt-fixer/',\n        camera_glossary: 'https://vflow.live/tools/camera-glossary/',\n        developers: 'https://vflow.live/developers/'\n      }\n    }\n  };\n});"
+      },
+      "id": "vflow-format-code-6",
+      "name": "Format Prompt for Target Model",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1220, 360]
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "Set Target Model & Keyword",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Target Model & Keyword": {
+      "main": [
+        [
+          {
+            "node": "Fetch vflow Featured Prompts",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch vflow Camera Glossary (24 Moves)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch vflow Featured Prompts": {
+      "main": [
+        [
+          {
+            "node": "Merge Prompts & Camera Glossary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch vflow Camera Glossary (24 Moves)": {
+      "main": [
+        [
+          {
+            "node": "Merge Prompts & Camera Glossary",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Prompts & Camera Glossary": {
+      "main": [
+        [
+          {
+            "node": "Format Prompt for Target Model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "author": "Kevin (support@vflow.live)",
+    "source": "https://github.com/hao11703/vflow-mcp"
+  }
+}

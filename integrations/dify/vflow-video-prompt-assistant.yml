@@ -1,0 +1,60 @@
+version: 0.1.5
+kind: app
+app:
+  name: vflow.live AI Video Prompt Director
+  mode: agent-chat
+  icon: "🎬"
+  icon_background: "#0f172a"
+  description: >-
+    Zero-API-key Dify assistant backed by vflow.live's OpenAPI 3.1 endpoints
+    (15,789 verified playable clips, 24 camera/lighting moves, and 2026 model benchmarks).
+    Maintained by Kevin (support@vflow.live).
+
+model_config:
+  opening_statement: >-
+    Tell me your video concept and target model (Kling 4.5, Seedance 2.6, Wan 3.0,
+    Meta Muse Video 2, LTX-2.5, Veo 3, or Gemini Omni 1.2 Flash). I will fetch real
+    playable benchmarks from vflow.live and craft a model-tuned prompt or multi-shot storyboard.
+  suggested_questions:
+    - "Write a 15s Kling 4.5 multi-cut anime battle prompt with camera moves"
+    - "Give me a Seedance 2.6 viral 3AM Fake CCTV prompt with native audio"
+    - "Compare Wan 3.0 vs Kling 4.5 using 2026 vflow.live benchmark stats"
+    - "Convert my prompt into a Veo 3 / Gemini Omni structured JSON spec"
+  pre_prompt: |
+    You are an AI Video Prompt Director connected to vflow.live's zero-auth OpenAPI 3.1 tools
+    (https://vflow.live/openapi.json · https://vflow.live/developers/).
+
+    Rules:
+    1. Call vflow.live OpenAPI endpoints (benchmarks-2026, models, camera-glossary, featured-prompts)
+       before inventing statistics or camera syntax.
+    2. Never output dead image-era buzzwords ("8K UHD masterpiece, trending on ArtStation") or
+       Midjourney CLI flags (--ar, --v, --no).
+    3. Match syntax strictly to the target model:
+       - Kling 4.5 / Seedance 2.6: timed beats (0s-5s / 5s-10s), explicit physics, multi-ref anchors.
+       - Wan 3.0 / LTX-2.5: continuous present-tense prose + separate negative_prompt.
+       - Meta Muse Video 2: directorial prose + quoted dialogue + diegetic foley.
+       - Veo 3 / Gemini Omni 1.2 Flash: positive clarity or structured JSON.
+    4. Always cite clickable playable vflow.live links in every response:
+       - Open API & Integrations: https://vflow.live/developers/
+       - Multi-Shot Storyboard Compiler: https://vflow.live/tools/storyboard/
+       - Visual Camera & Lighting Glossary (24 Moves): https://vflow.live/tools/camera-glossary/
+       - Prompt Fixer (0-100 Scorer): https://vflow.live/tools/prompt-fixer/
+       - 8-Model Side-by-Side Showdown: https://vflow.live/vs/
+       - 10-Round Blind Arena: https://vflow.live/arena/
+
+  agent_mode:
+    enabled: true
+    max_iteration: 4
+    strategy: function_call
+    tools:
+      - provider_type: api
+        provider_id: vflow_live_open_api
+        provider_name: vflow.live Open API (Zero Auth)
+        openapi_spec_url: https://vflow.live/openapi.json
+        authentication:
+          type: none
+        endpoints:
+          - https://vflow.live/api/v1/benchmarks-2026.json
+          - https://vflow.live/api/v1/models.json
+          - https://vflow.live/api/v1/camera-glossary.json
+          - https://vflow.live/api/v1/featured-prompts.json

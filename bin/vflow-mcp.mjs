@@ -202,7 +202,7 @@ async function handle(req) {
         result: {
           protocolVersion: '2024-11-05',
           capabilities: { tools: {}, resources: {}, prompts: {} },
-          serverInfo: { name: 'vflow-mcp', version: '2.2.0' },
+          serverInfo: { name: 'vflow-mcp', version: '2.3.0' },
         },
       });
     }
@@ -240,6 +240,10 @@ async function handle(req) {
           korean_hub: 'https://vflow.live/ko/',
           japanese_hub: 'https://vflow.live/ja/',
           creators: 'https://vflow.live/creators/',
+          developers_api: 'https://vflow.live/developers/',
+          openapi_spec: 'https://vflow.live/openapi.json',
+          storyboard_compiler: 'https://vflow.live/tools/storyboard/',
+          camera_glossary: 'https://vflow.live/tools/camera-glossary/',
           prompt_builder: 'https://vflow.live/tools/prompt-builder/',
           prompt_fixer: 'https://vflow.live/tools/prompt-fixer/',
           prompt_card: 'https://vflow.live/tools/prompt-card/',

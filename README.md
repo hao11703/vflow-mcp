@@ -86,7 +86,14 @@ Auto-generated from verified playable entries in the **15,773-clip** `vflow.live
 
 ---
 
-## 5. Open Prompt JSON Schema (`schemas/`), 100-Clip Sample Dataset (`dataset/`) & `lint` CLI
+## 5. Plug-and-Play Integrations (`integrations/`): n8n, Dify & OpenAPI 3.1
+
+Zero-auth OpenAPI 3.1 endpoints (`https://vflow.live/openapi.json` · docs at **[vflow.live/developers/](https://vflow.live/developers/)**) with ready-to-import automation templates:
+- **n8n Workflow JSON**: [`integrations/n8n/vflow-ai-video-prompt-workflow.json`](integrations/n8n/vflow-ai-video-prompt-workflow.json)
+- **Dify Agent / OpenAPI YAML**: [`integrations/dify/vflow-video-prompt-assistant.yml`](integrations/dify/vflow-video-prompt-assistant.yml)
+- **Custom GPT Actions & Endpoint Guide**: [`integrations/README.md`](integrations/README.md)
+
+## 6. Open Prompt JSON Schema (`schemas/`), 100-Clip Sample Dataset (`dataset/`) & `lint` CLI
 
 - **Open AI Video Prompt JSON Schema (Draft 2020-12)**: [`schemas/ai-video-prompt.schema.json`](schemas/ai-video-prompt.schema.json) + sample [`schemas/example-kling-4-5.json`](schemas/example-kling-4-5.json)
 - **100 Verified Playable Clips Dataset (All 12 Models)**: [`dataset/sample-100-verified-2026.jsonl`](dataset/sample-100-verified-2026.jsonl) (each row links directly to `vflow.live/prompts/...` + `vflow.live/creators/...`)
@@ -108,6 +115,9 @@ Interactive web equivalents: [Prompt Fixer & 0–100 Scorer](https://vflow.live/
 
 ## Companion Free Tools, Model Hubs & ComfyUI Workflows
 
+- **Zero-Auth Open API & Developer Hub**: https://vflow.live/developers/ (`https://vflow.live/openapi.json`)
+- **Multi-Shot Storyboard Compiler (10s–45s)**: https://vflow.live/tools/storyboard/
+- **Visual Camera & Lighting Glossary (24 Moves, EN/KR/JP)**: https://vflow.live/tools/camera-glossary/
 - **AI Video Blind Arena (Guess the Model)**: https://vflow.live/arena/
 - **8-Model Side-by-Side Showdown (`/vs/`)**: https://vflow.live/vs/ ([Kling vs Seedance](https://vflow.live/vs/kling-vs-seedance/) · [Wan 3 vs Kling](https://vflow.live/vs/wan-3-vs-kling/) · [Seedance vs Grok](https://vflow.live/vs/seedance-vs-grok-imagine/) · [MiniMax H3 vs Kling](https://vflow.live/vs/minimax-h3-vs-kling/))
 - **5-Question AI Video Model Picker Quiz**: https://vflow.live/tools/model-picker/
