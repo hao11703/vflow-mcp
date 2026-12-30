@@ -110,6 +110,10 @@ Interactive web equivalents: [Prompt Fixer & 0–100 Scorer](https://vflow.live/
 
 - **AI Video Blind Arena (Guess the Model)**: https://vflow.live/arena/
 - **8-Model Side-by-Side Showdown (`/vs/`)**: https://vflow.live/vs/ ([Kling vs Seedance](https://vflow.live/vs/kling-vs-seedance/) · [Wan 3 vs Kling](https://vflow.live/vs/wan-3-vs-kling/) · [Seedance vs Grok](https://vflow.live/vs/seedance-vs-grok-imagine/) · [MiniMax H3 vs Kling](https://vflow.live/vs/minimax-h3-vs-kling/))
+- **5-Question AI Video Model Picker Quiz**: https://vflow.live/tools/model-picker/
+- **AI Video Prompt Fixer & 0–100 Scorer**: https://vflow.live/tools/prompt-fixer/
+- **Prompt Card PNG Studio (Ray.so for AI Video Prompts)**: https://vflow.live/tools/prompt-card/
+- **60 Free Downloadable 2026 Prompt Packs**: https://vflow.live/packs/
 - **2026 AI Video Prompt Data Report & Top 50 Creators**: https://vflow.live/2026-awards/
 - **Zero-Extension Browser Prompt Copilot (Bookmarklet + Userscript)**: https://vflow.live/tools/copilot/
 - **Interactive Prompt Builder & Timestamp Shot Sequencer**: https://vflow.live/tools/prompt-builder/
@@ -118,6 +122,6 @@ Interactive web equivalents: [Prompt Fixer & 0–100 Scorer](https://vflow.live/
 - **Cross-Model Prompt Translator**: https://vflow.live/tools/prompt-translator/
 - **Embeddable Creator Badges & Mini-Widgets**: https://vflow.live/tools/embed/
 - **ComfyUI Frame & VRAM Calculator**: https://vflow.live/tools/comfyui-video-calculator/
-- **ComfyUI Custom Nodes + 5 Downloadable Video Workflows**: https://github.com/hao11703/ComfyUI-vflow-prompts (`comfy node install comfyui-vflow-prompts`)
-- **Multilingual Hubs**: [English](https://vflow.live/) · [한국어 (Korean)](https://vflow.live/ko/) · [日本語 (Japanese)](https://vflow.live/ja/)
+- **ComfyUI Custom Nodes + 6 Downloadable Video Workflows**: https://github.com/hao11703/ComfyUI-vflow-prompts (`comfy node install comfyui-vflow-prompts`)
+- **Multilingual Hubs & Native Guides**: [English](https://vflow.live/) · [한국어 Hub](https://vflow.live/ko/) ([Seedance·Kling 프롬프트](https://vflow.live/ko/seedance-kling-prompts/) · [프롬프트 가이드](https://vflow.live/ko/prompt-guide/)) · [日本語 Hub](https://vflow.live/ja/) ([Seedance・Klingプロンプト](https://vflow.live/ja/seedance-kling-prompts/) · [プロンプトガイド](https://vflow.live/ja/prompt-guide/))
 - **MCP Documentation**: https://vflow.live/mcp/
