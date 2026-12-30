@@ -1,15 +1,21 @@
-# vflow-mcp
+# vflow-mcp — AI Video Prompt MCP Server, Coding-Agent Skills & Browser Copilot
 
 [![vflow-mcp MCP server](https://glama.ai/mcp/servers/hao11703/vflow-mcp/badges/score.svg)](https://glama.ai/mcp/servers/hao11703/vflow-mcp)
+[![vflow.live Prompts](https://img.shields.io/badge/vflow.live-15%2C770%2B%20Playable%20Prompts-10b981?style=flat-square)](https://vflow.live/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 
-Zero-API-key **Model Context Protocol (MCP) server** & **CLI** for [vflow.live](https://vflow.live/) — query **15,171 verified playable AI video prompts**, convert cross-model syntax, compute ComfyUI `8n+1`/`4n+1` frame counts, and search **145 open-source AI video tools & 133 coding-agent skills**.
+Zero-API-key **Model Context Protocol (MCP) server**, **CLI**, **Coding-Agent Prompt Skills** (Claude Code / Cursor / Codex / Antigravity), **Browser Userscript Copilot**, and **Curated Late-2026 Playable Prompt Catalog** backed by **[vflow.live](https://vflow.live/)**.
 
 - **Zero API keys, zero login, zero dependencies** (Node.js ≥ 18)
-- Reads vflow.live's Cloudflare-cached `~80 KB` Brotli V3 columnar bitset index (`< 1ms` local filtering)
+- Queries vflow.live's Cloudflare-cached `~80 KB` Brotli V3 columnar bitset index (`< 1ms` local filtering across **15,770+ verified playable clips**)
+- Covers **Kling 4.5**, **Seedance 2.6 / 2.5**, **Wan 3.0**, **Meta Muse Video 2**, **LTX-2.5**, **Gemini Omni 1.2 Flash**, **MAGI-2**, **MiniMax H3**, **Veo 3**, **Sora 2**, and **Grok Imagine**
+- Multilingual hubs: [English](https://vflow.live/) · [한국어 (Korean)](https://vflow.live/ko/) · [日本語 (Japanese)](https://vflow.live/ja/)
 
-## Quick Install (Claude Code / Cursor / Windsurf / Antigravity)
+---
 
-Add to your MCP config (`mcp.json` or `claude_desktop_config.json`):
+## 1. Quick Install — MCP Server (Claude Code / Cursor / Windsurf / Antigravity / ChatGPT)
+
+Add to `mcp.json` or `claude_desktop_config.json`:
 
 ```json
 {
@@ -22,27 +28,82 @@ Add to your MCP config (`mcp.json` or `claude_desktop_config.json`):
 }
 ```
 
-## Available MCP Tools
+### Available MCP Tools (7) + Resources + Prompts
 
 | Tool | Description |
 |---|---|
-| `search_video_prompts` | Filter 15,171 playable prompts by `query`, `model`, `camera`, `lighting`, `category` |
-| `get_prompt_detail` | Fetch full canonical prompt text from a `vflow.live/prompts/...` URL |
-| `convert_prompt_model` | Deterministic vendor-rule prompt conversion across Veo 3, LTX-2.5, Wan 3.0, Seedance 2.5, Kling, Sora 2 |
-| `calculate_comfyui_video` | Legal `8n+1` (LTX-2.5) / `4n+1` (Wan 3.0 & HunyuanVideo) frames, 32px/16px resolution snap & GPU VRAM check |
-| `search_video_tools_and_skills` | Search 145 open-source AI video repositories & 133 coding-agent skills |
+| `search_video_prompts` | Filter **15,770+ verified playable prompts** by `query`, `model`, `camera`, `lighting`, `category` — returns clickable `vflow_url`, `creator_url`, `citation_markdown`, and MP4 link |
+| `get_prompt_detail` | Fetch the full canonical prompt text from any `vflow.live/prompts/...` URL (with automatic multi-category fallback resolution) |
+| `convert_prompt_model` | Deterministic vendor-rule syntax translation across **11 models**: `kling-4-5`, `seedance-2-6`, `seedance-2-5`, `wan-3`, `muse-video-2`, `ltx-2-5`, `gemini-omni-1-2-flash`, `magi-2`, `minimax-h3`, `veo-3`, `sora-2` |
+| `get_model_prompt_cheatsheet` | Official 2026–2027 duration limits, native audio syntax, multi-reference anchors, ComfyUI frame rules, and playable library URLs |
+| `get_trending_prompt_templates` | Copy-ready templates: Timestamped Action Beats, Fake CCTV / Security Camera, Commercial Product Macro, Multi-Reference Lock, LTX-2.5 / Wan 3.0 Long Take |
+| `calculate_comfyui_video` | Legal `8n+1` (LTX-2.5) / `4n+1` (Wan 3.0 & HunyuanVideo) frames, `32px`/`16px` snapped dimensions, and GPU VRAM flags |
+| `search_video_tools_and_skills` | Search **145 open-source AI video tools** & **133 coding-agent video skills** on `vflow.live` |
 
-## Standalone CLI
+---
+
+## 2. 1-Command Coding-Agent Prompt Skills (`skills/`)
+
+Includes 4 focused skills ready for Claude Code, Cursor, Codex, Windsurf, and Antigravity:
+- [`skills/ai-video-prompts/SKILL.md`](skills/ai-video-prompts/SKILL.md) — Universal 12-model AI video prompting & ComfyUI workflow skill
+- [`skills/muse-video-prompt-skill/SKILL.md`](skills/muse-video-prompt-skill/SKILL.md) — **Meta Muse Video 2** native dialogue & diegetic audio skill
+- [`skills/kling-4-5-prompt-skill/SKILL.md`](skills/kling-4-5-prompt-skill/SKILL.md) — **Kling 4.5** long-take physics & multi-cut beat skill
+- [`skills/seedance-2-6-prompt-skill/SKILL.md`](skills/seedance-2-6-prompt-skill/SKILL.md) — **Seedance 2.6 / 2.5** multi-reference 4K & Fake CCTV skill
+- [`.cursor/rules/vflow-video-prompts.mdc`](.cursor/rules/vflow-video-prompts.mdc) — Drop-in Cursor rule
 
 ```bash
-npx -y --package=github:hao11703/vflow-mcp vflow-prompts search "dragon" --model seedance-2-0 --limit 5
-npx -y --package=github:hao11703/vflow-mcp vflow-prompts convert --target veo-3 "0s-4s: Slow push-in. No watermark. --ar 16:9"
+# Install via Vercel / skills.sh standard:
+npx skills add hao11703/vflow-mcp
+
+# Or install directly into Claude Code / Cursor / Codex / Antigravity:
+npx -y --package=github:hao11703/vflow-mcp vflow-prompts install-skill --target claude
+npx -y --package=github:hao11703/vflow-mcp vflow-prompts install-skill --target cursor
+```
+
+---
+
+## 3. Free Open-Source Browser Copilot Userscript (`userscript/`)
+
+Inject a clean floating **`🎬 Real Video Prompts`** drawer directly inside **Kling AI, Hailuo/MiniMax, Runway, Grok, Dreamina/Seedance, Luma, Pika, and ComfyUI**:
+
+**[1-Click Install `vflow-prompt-copilot.user.js` (Tampermonkey / Violentmonkey) ↗](https://raw.githubusercontent.com/hao11703/vflow-mcp/main/userscript/vflow-prompt-copilot.user.js)**
+
+See [`userscript/README.md`](userscript/README.md) for supported generator UIs and features.
+
+---
+
+## 4. Curated Late-2026 Playable Prompt Catalog (`catalog/`)
+
+Auto-generated from verified playable entries in the **15,773-clip** `vflow.live` corpus:
+- **[Master Prompt Index & 2026 Corpus Stats](catalog/README.md)**
+- **[Kling 4.5 / 4.0 Playable Prompts](catalog/kling-4-5-prompts.md)**
+- **[Seedance 2.5 / 2.6 Multi-Reference & Lip-Sync Prompts](catalog/seedance-2-5-2-6-prompts.md)**
+- **[Wan 3.0 Continuous Shot Prompts](catalog/wan-3-prompts.md)**
+- **[Gemini Omni 1.2 Flash, MAGI-2 & MiniMax H3 Prompts](catalog/gemini-omni-magi-2-minimax-h3-prompts.md)**
+- **[Viral Fake CCTV, Commercial Ads & Camera Moves](catalog/fake-cctv-camera-commercial-prompts.md)**
+- **[2026–2027 Model Prompt Syntax Cheatsheet](catalog/model-syntax-cheatsheet-2026-2027.md)**
+
+---
+
+## 5. Standalone CLI Examples
+
+```bash
+npx -y --package=github:hao11703/vflow-mcp vflow-prompts search "cctv" --model seedance-2-5 --limit 5
+npx -y --package=github:hao11703/vflow-mcp vflow-prompts convert --target ltx-2-5 "0s-4s: Slow push-in. --ar 16:9 --no blur"
+npx -y --package=github:hao11703/vflow-mcp vflow-prompts cheatsheet muse-video-2
+npx -y --package=github:hao11703/vflow-mcp vflow-prompts templates cctv
 npx -y --package=github:hao11703/vflow-mcp vflow-prompts calc --model ltx-2-5 --seconds 5 --fps 24 --vram 16
 npx -y --package=github:hao11703/vflow-mcp vflow-prompts tools "comfyui" --no-key
 ```
 
-## Links
-- Interactive Visual Prompt Builder: https://vflow.live/generator/
-- Cross-Model Translator: https://vflow.live/tools/prompt-translator/
-- G20 Prompt Checker: https://vflow.live/tools/prompt-checker/
-- Documentation: https://vflow.live/mcp/
+---
+
+## Companion Free Tools & ComfyUI Workflows
+
+- **AI Video Blind Arena (Guess the Model)**: https://vflow.live/arena/
+- **2026 AI Video Prompt Data Report & Top 50 Creators**: https://vflow.live/2026-awards/
+- **Cross-Model Prompt Translator**: https://vflow.live/tools/prompt-translator/
+- **Interactive Visual Prompt Builder**: https://vflow.live/generator/
+- **ComfyUI Frame & VRAM Calculator**: https://vflow.live/tools/comfyui-video-calculator/
+- **ComfyUI Custom Nodes + 5 Downloadable Video Workflows**: https://github.com/hao11703/ComfyUI-vflow-prompts (`comfy node install comfyui-vflow-prompts`)
+- **MCP Documentation**: https://vflow.live/mcp/

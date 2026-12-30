@@ -1,13 +1,23 @@
 #!/usr/bin/env node
 /**
- * vflow-prompts CLI — Query 15,171 playable AI video prompts, convert models, & calculate ComfyUI frames.
+ * vflow-prompts CLI v2.0.0 — Query 15,770+ playable AI video prompts, convert models,
+ * inspect 2026–2027 model specs, calculate ComfyUI frames, and install coding-agent skills.
  */
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   calculateComfyUIVideo,
   convertPromptModel,
+  getModelPromptCheatsheet,
+  getTrendingPromptTemplates,
   searchVideoPrompts,
   searchVideoToolsAndSkills,
 } from '../lib/v3-client.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, '..');
 
 const [, , cmd, ...rest] = process.argv;
 const flags = {};
@@ -44,13 +54,47 @@ if (cmd === 'search') {
     precision: flags.precision || 'fp8',
     gpu_vram_gb: Number(flags.vram) || 16,
   }), null, 2));
+} else if (cmd === 'cheatsheet') {
+  console.log(JSON.stringify(getModelPromptCheatsheet({ model: pos[0] || flags.model || 'all' }), null, 2));
+} else if (cmd === 'templates') {
+  console.log(JSON.stringify(getTrendingPromptTemplates({ category: pos[0] || flags.category || 'all' }), null, 2));
 } else if (cmd === 'tools') {
   console.log(JSON.stringify(await searchVideoToolsAndSkills({ query: pos.join(' '), kind: flags.kind || 'all', no_key_only: Boolean(flags['no-key']), limit: flags.limit || 10 }), null, 2));
+} else if (cmd === 'install-skill') {
+  const target = (flags.target || 'claude').toLowerCase();
+  const srcSkillsDir = path.join(REPO_ROOT, 'skills');
+  if (target === 'cursor') {
+    const destDir = path.resolve(process.cwd(), '.cursor', 'rules');
+    fs.mkdirSync(destDir, { recursive: true });
+    const src = path.join(REPO_ROOT, '.cursor', 'rules', 'vflow-video-prompts.mdc');
+    const dest = path.join(destDir, 'vflow-video-prompts.mdc');
+    fs.copyFileSync(src, dest);
+    console.log(`Installed Cursor rule -> ${dest}`);
+  } else {
+    const base = target === 'antigravity'
+      ? path.join(os.homedir(), '.gemini', 'antigravity', 'skills')
+      : target === 'codex'
+        ? path.join(os.homedir(), '.codex', 'skills')
+        : path.join(os.homedir(), '.claude', 'skills');
+    const installed = [];
+    for (const name of fs.readdirSync(srcSkillsDir)) {
+      const sFile = path.join(srcSkillsDir, name, 'SKILL.md');
+      if (!fs.existsSync(sFile)) continue;
+      const dDir = path.join(base, name);
+      fs.mkdirSync(dDir, { recursive: true });
+      fs.copyFileSync(sFile, path.join(dDir, 'SKILL.md'));
+      installed.push(path.join(dDir, 'SKILL.md'));
+    }
+    console.log(`Installed ${installed.length} vflow AI video prompt skills for ${target}:\n` + installed.map((x) => `  - ${x}`).join('\n'));
+  }
 } else {
-  console.log(`vflow-prompts CLI (https://vflow.live/mcp/)
+  console.log(`vflow-prompts CLI v2.0.0 (https://vflow.live/mcp/)
 Usage:
-  npx vflow-prompts search "<query>" [--model seedance-2-5] [--camera orbit] [--limit 5]
-  npx vflow-prompts convert --target veo-3 "<prompt text>"
-  npx vflow-prompts calc --model ltx-2-5 --seconds 5 --fps 24 --vram 16
-  npx vflow-prompts tools "<query>" [--kind tools|skills|all] [--no-key]`);
+  npx -y --package=github:hao11703/vflow-mcp vflow-prompts search "<query>" [--model kling-4-5|seedance-2-6|wan-3] [--camera orbit] [--limit 5]
+  npx -y --package=github:hao11703/vflow-mcp vflow-prompts convert --target ltx-2-5 "<prompt text>"
+  npx -y --package=github:hao11703/vflow-mcp vflow-prompts cheatsheet [kling-4-5|seedance-2-6|muse-video-2|wan-3|all]
+  npx -y --package=github:hao11703/vflow-mcp vflow-prompts templates [cctv|commercial|multi-reference|all]
+  npx -y --package=github:hao11703/vflow-mcp vflow-prompts calc --model ltx-2-5 --seconds 5 --fps 24 --vram 16
+  npx -y --package=github:hao11703/vflow-mcp vflow-prompts tools "<query>" [--kind tools|skills|all] [--no-key]
+  npx -y --package=github:hao11703/vflow-mcp vflow-prompts install-skill [--target claude|cursor|codex|antigravity]`);
 }

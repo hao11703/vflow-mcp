@@ -1,9 +1,10 @@
 {
   "name": "vflow-mcp",
-  "version": "1.0.0",
-  "description": "Zero-API-key MCP server & CLI to search 15,171 verified playable AI video prompts, convert cross-model syntax, calculate ComfyUI 8n+1/4n+1 frames, and discover 278 open-source video tools & agent skills via vflow.live.",
+  "version": "2.0.0",
+  "description": "Zero-API-key MCP server, CLI, Agent Skills (Kling 4.5, Seedance 2.6, Muse Video 2, Wan 3.0), & Browser Copilot Userscript for 15,770+ verified playable AI video prompts on vflow.live.",
   "type": "module",
   "license": "MIT",
+  "author": "Kevin <support@vflow.live>",
   "homepage": "https://vflow.live/mcp/",
   "repository": {
     "type": "git",
@@ -13,14 +14,23 @@
     "mcp",
     "model-context-protocol",
     "ai-video",
-    "prompts",
-    "sora-2",
-    "veo-3",
-    "kling",
-    "seedance",
+    "ai-video-prompts",
+    "kling-4-5",
+    "seedance-2-6",
+    "seedance-2-5",
+    "muse-video-2",
+    "muse-video-prompt-skill",
     "wan-3",
     "ltx-2-5",
+    "magi-2",
+    "minimax-h3",
+    "gemini-omni",
+    "veo-3",
+    "sora-2",
     "comfyui",
+    "claude-skills",
+    "cursor-rules",
+    "userscript",
     "vflow"
   ],
   "bin": {
@@ -33,9 +43,14 @@
   "files": [
     "bin/",
     "lib/",
+    "skills/",
+    "userscript/",
+    "catalog/",
+    ".cursor/",
     "README.md",
     "LICENSE",
     "smithery.yaml",
-    "glama.json"
+    "glama.json",
+    "server.json"
   ]
 }
