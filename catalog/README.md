@@ -3,8 +3,10 @@
 Every entry in this catalog links directly to a **verified playable rendered video** and original creator attribution on **[vflow.live](https://vflow.live/)**.
 
 - **Try the 10-Round Guess-the-Model Challenge**: [vflow.live Blind Arena](https://vflow.live/arena/)
+- **8-Model Side-by-Side Showdown (`/vs/`)**: [vflow.live/vs/](https://vflow.live/vs/)
 - **2026 Year-End Prompt Data Report & Top 50 Creators**: [vflow.live/2026-awards/](https://vflow.live/2026-awards/)
-- **Free Interactive Tools**: [Cross-Model Translator](https://vflow.live/tools/prompt-translator/) · [Visual Prompt Builder](https://vflow.live/generator/) · [ComfyUI Frame & VRAM Calculator](https://vflow.live/tools/comfyui-video-calculator/)
+- **Late-Dec 2026 Model Hubs**: [Kling 4.5](https://vflow.live/prompts/kling-4-5/) · [Seedance 2.6](https://vflow.live/prompts/seedance-2-6/) · [Meta Muse Video 2](https://vflow.live/prompts/muse-video-2/) · [Wan 3.0 / Happy Wan](https://vflow.live/prompts/happy-wan/) · [Fake CCTV Guide](https://vflow.live/guides/fake-cctv-ai-video-prompts/)
+- **Free Interactive Tools**: [Prompt Builder](https://vflow.live/tools/prompt-builder/) · [Browser Copilot](https://vflow.live/tools/copilot/) · [Cross-Model Translator](https://vflow.live/tools/prompt-translator/) · [ComfyUI Frame & VRAM Calculator](https://vflow.live/tools/comfyui-video-calculator/)
 - **Multilingual Hubs**: [English](https://vflow.live/) · [한국어](https://vflow.live/ko/) · [日本語](https://vflow.live/ja/)
 
 ## Browse by Model & Format

@@ -42,9 +42,9 @@ Add to `mcp.json` or `claude_desktop_config.json`:
 
 ---
 
-## 2. 1-Command Coding-Agent Prompt Skills (`skills/`)
+## 2. 1-Command Coding-Agent Prompt Skills (`skills/`) & Assistant Packs (`agent-packs/`)
 
-Includes 4 focused skills ready for Claude Code, Cursor, Codex, Windsurf, and Antigravity:
+Includes 4 focused skills ready for Claude Code, Cursor, Codex, Windsurf, and Antigravity, plus ready-to-paste system prompts in [`agent-packs/`](agent-packs/README.md) for **ChatGPT Custom GPTs** ([`chatgpt-custom-gpt.md`](agent-packs/chatgpt-custom-gpt.md)), **Claude Projects** ([`claude-projects.md`](agent-packs/claude-projects.md)), and **Cursor / Windsurf / Antigravity** ([`cursor-windsurf-antigravity.md`](agent-packs/cursor-windsurf-antigravity.md)):
 - [`skills/ai-video-prompts/SKILL.md`](skills/ai-video-prompts/SKILL.md) — Universal 12-model AI video prompting & ComfyUI workflow skill
 - [`skills/muse-video-prompt-skill/SKILL.md`](skills/muse-video-prompt-skill/SKILL.md) — **Meta Muse Video 2** native dialogue & diegetic audio skill
 - [`skills/kling-4-5-prompt-skill/SKILL.md`](skills/kling-4-5-prompt-skill/SKILL.md) — **Kling 4.5** long-take physics & multi-cut beat skill
@@ -98,15 +98,18 @@ npx -y --package=github:hao11703/vflow-mcp vflow-prompts tools "comfyui" --no-ke
 
 ---
 
-## Companion Free Tools & ComfyUI Workflows
+## Companion Free Tools, Model Hubs & ComfyUI Workflows
 
 - **AI Video Blind Arena (Guess the Model)**: https://vflow.live/arena/
+- **8-Model Side-by-Side Showdown (`/vs/`)**: https://vflow.live/vs/ ([Kling vs Seedance](https://vflow.live/vs/kling-vs-seedance/) · [Wan 3 vs Kling](https://vflow.live/vs/wan-3-vs-kling/) · [Seedance vs Grok](https://vflow.live/vs/seedance-vs-grok-imagine/) · [MiniMax H3 vs Kling](https://vflow.live/vs/minimax-h3-vs-kling/))
 - **2026 AI Video Prompt Data Report & Top 50 Creators**: https://vflow.live/2026-awards/
+- **Zero-Extension Browser Prompt Copilot (Bookmarklet + Userscript)**: https://vflow.live/tools/copilot/
 - **Interactive Prompt Builder & Timestamp Shot Sequencer**: https://vflow.live/tools/prompt-builder/
 - **2026 AI Video Models Prompt Cheatsheet (12 Models)**: https://vflow.live/guides/ai-video-models-prompt-cheatsheet-2026/
-- **Kling 4.5 Hub** (https://vflow.live/prompts/kling-4-5/) · **Seedance 2.6 Hub** (https://vflow.live/prompts/seedance-2-6/) · **Fake CCTV Prompt Guide** (https://vflow.live/guides/fake-cctv-ai-video-prompts/)
+- **Late-Dec 2026 Flagship Model Hubs**: [Kling 4.5](https://vflow.live/prompts/kling-4-5/) · [Seedance 2.6](https://vflow.live/prompts/seedance-2-6/) · [Meta Muse Video 2](https://vflow.live/prompts/muse-video-2/) · [Wan 3.0 / Happy Wan](https://vflow.live/prompts/happy-wan/) · [Fake CCTV Guide](https://vflow.live/guides/fake-cctv-ai-video-prompts/)
 - **Cross-Model Prompt Translator**: https://vflow.live/tools/prompt-translator/
 - **Embeddable Creator Badges & Mini-Widgets**: https://vflow.live/tools/embed/
 - **ComfyUI Frame & VRAM Calculator**: https://vflow.live/tools/comfyui-video-calculator/
 - **ComfyUI Custom Nodes + 5 Downloadable Video Workflows**: https://github.com/hao11703/ComfyUI-vflow-prompts (`comfy node install comfyui-vflow-prompts`)
+- **Multilingual Hubs**: [English](https://vflow.live/) · [한국어 (Korean)](https://vflow.live/ko/) · [日本語 (Japanese)](https://vflow.live/ja/)
 - **MCP Documentation**: https://vflow.live/mcp/

@@ -178,7 +178,7 @@ async function handle(req) {
         result: {
           protocolVersion: '2024-11-05',
           capabilities: { tools: {}, resources: {}, prompts: {} },
-          serverInfo: { name: 'vflow-mcp', version: '2.0.0' },
+          serverInfo: { name: 'vflow-mcp', version: '2.1.0' },
         },
       });
     }
@@ -209,12 +209,23 @@ async function handle(req) {
         payload = {
           homepage: 'https://vflow.live/',
           browse: 'https://vflow.live/browse/',
+          blind_arena: 'https://vflow.live/arena/',
+          awards_2026: 'https://vflow.live/2026-awards/',
+          vs_showdown: 'https://vflow.live/vs/',
           korean_hub: 'https://vflow.live/ko/',
           japanese_hub: 'https://vflow.live/ja/',
           creators: 'https://vflow.live/creators/',
+          prompt_builder: 'https://vflow.live/tools/prompt-builder/',
           prompt_translator: 'https://vflow.live/tools/prompt-translator/',
+          browser_copilot: 'https://vflow.live/tools/copilot/',
           visual_builder: 'https://vflow.live/generator/',
           comfyui_calculator: 'https://vflow.live/tools/comfyui-video-calculator/',
+          model_hubs: {
+            kling_4_5: 'https://vflow.live/prompts/kling-4-5/',
+            seedance_2_6: 'https://vflow.live/prompts/seedance-2-6/',
+            muse_video_2: 'https://vflow.live/prompts/muse-video-2/',
+            happy_wan: 'https://vflow.live/prompts/happy-wan/',
+          },
           comfyui_nodes: 'https://github.com/hao11703/ComfyUI-vflow-prompts',
           userscript: 'https://raw.githubusercontent.com/hao11703/vflow-mcp/main/userscript/vflow-prompt-copilot.user.js',
         };
