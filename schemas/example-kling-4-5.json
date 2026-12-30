@@ -1,0 +1,45 @@
+{
+  "$schema": "./ai-video-prompt.schema.json",
+  "schema_version": "1.0.0",
+  "target_model": "kling-4-5",
+  "title": "Rainy Tokyo Ramen Stall 12s Multi-Beat Sequence",
+  "aspect_ratio": "16:9",
+  "duration_sec": 12,
+  "fps": 24,
+  "subject": {
+    "description": "Weathered ramen chef in an indigo cotton apron working behind a cedar counter",
+    "action": "Lifts steaming noodles from a boiling basket with decisive flicks, sliding a glazed bowl toward the camera"
+  },
+  "setting": {
+    "location": "Narrow Tokyo alley ramen stall",
+    "time_of_day": "Late night",
+    "weather_or_atmosphere": "Steady rain streaking neon reflections on wet asphalt, rising broth steam"
+  },
+  "camera": {
+    "shot_scale": "medium-shot",
+    "movement": "push-in",
+    "lens_mm": 35,
+    "angle": "eye-level"
+  },
+  "lighting": {
+    "primary_source": "Warm paper lantern hanging overhead inside the stall",
+    "mood": "Intimate nocturnal realism",
+    "color_grade": "Rich warm tungsten interiors against cool cyan rain reflections"
+  },
+  "audio": {
+    "dialogue": [
+      { "speaker": "chef", "tone": "warm and quiet", "line": "Careful, the broth is piping hot." }
+    ],
+    "foley": ["boiling water simmer", "ceramic bowl sliding across wet wood", "rain pattering on canvas awning"],
+    "ambience": "Distant late-night city hum"
+  },
+  "beats": [
+    { "start_sec": 0, "end_sec": 4, "camera_move": "tracking", "action": "Camera glides in from the rainy alley under the dripping canvas noren curtain." },
+    { "start_sec": 4, "end_sec": 8, "camera_move": "push-in", "action": "Chef shakes steam from the noodle strainer and ladles golden broth into a dark ceramic bowl." },
+    { "start_sec": 8, "end_sec": 12, "camera_move": "close-up", "action": "Bowl slides smoothly into foreground focus as steam curls past the warm lantern glow." }
+  ],
+  "source_attribution": {
+    "vflow_url": "https://vflow.live/prompts/kling-4-5/",
+    "creator_url": "https://vflow.live/creators/"
+  }
+}

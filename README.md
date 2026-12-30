@@ -28,13 +28,14 @@ Add to `mcp.json` or `claude_desktop_config.json`:
 }
 ```
 
-### Available MCP Tools (7) + Resources + Prompts
+### Available MCP Tools (8) + Resources + Prompts
 
 | Tool | Description |
 |---|---|
-| `search_video_prompts` | Filter **15,770+ verified playable prompts** by `query`, `model`, `camera`, `lighting`, `category` — returns clickable `vflow_url`, `creator_url`, `citation_markdown`, and MP4 link |
+| `search_video_prompts` | Filter **15,789 verified playable prompts** by `query`, `model`, `camera`, `lighting`, `category` — returns clickable `vflow_url`, `creator_url`, `citation_markdown`, and MP4 link |
 | `get_prompt_detail` | Fetch the full canonical prompt text from any `vflow.live/prompts/...` URL (with automatic multi-category fallback resolution) |
 | `convert_prompt_model` | Deterministic vendor-rule syntax translation across **11 models**: `kling-4-5`, `seedance-2-6`, `seedance-2-5`, `wan-3`, `muse-video-2`, `ltx-2-5`, `gemini-omni-1-2-flash`, `magi-2`, `minimax-h3`, `veo-3`, `sora-2` |
+| `lint_video_prompt` | Score any AI video prompt `0–100` against our `n=15,789` 2026 corpus (flags dead buzzwords, Midjourney flags, missing camera/lighting/audio cues, & model pitfalls) — pairs with [vflow.live/tools/prompt-fixer/](https://vflow.live/tools/prompt-fixer/) |
 | `get_model_prompt_cheatsheet` | Official 2026–2027 duration limits, native audio syntax, multi-reference anchors, ComfyUI frame rules, and playable library URLs |
 | `get_trending_prompt_templates` | Copy-ready templates: Timestamped Action Beats, Fake CCTV / Security Camera, Commercial Product Macro, Multi-Reference Lock, LTX-2.5 / Wan 3.0 Long Take |
 | `calculate_comfyui_video` | Legal `8n+1` (LTX-2.5) / `4n+1` (Wan 3.0 & HunyuanVideo) frames, `32px`/`16px` snapped dimensions, and GPU VRAM flags |
@@ -85,16 +86,23 @@ Auto-generated from verified playable entries in the **15,773-clip** `vflow.live
 
 ---
 
-## 5. Standalone CLI Examples
+## 5. Open Prompt JSON Schema (`schemas/`), 100-Clip Sample Dataset (`dataset/`) & `lint` CLI
+
+- **Open AI Video Prompt JSON Schema (Draft 2020-12)**: [`schemas/ai-video-prompt.schema.json`](schemas/ai-video-prompt.schema.json) + sample [`schemas/example-kling-4-5.json`](schemas/example-kling-4-5.json)
+- **100 Verified Playable Clips Dataset (All 12 Models)**: [`dataset/sample-100-verified-2026.jsonl`](dataset/sample-100-verified-2026.jsonl) (each row links directly to `vflow.live/prompts/...` + `vflow.live/creators/...`)
+- **Zero-Dependency Prompt Linter & CLI**:
 
 ```bash
-npx -y --package=github:hao11703/vflow-mcp vflow-prompts search "cctv" --model seedance-2-5 --limit 5
-npx -y --package=github:hao11703/vflow-mcp vflow-prompts convert --target ltx-2-5 "0s-4s: Slow push-in. --ar 16:9 --no blur"
-npx -y --package=github:hao11703/vflow-mcp vflow-prompts cheatsheet muse-video-2
-npx -y --package=github:hao11703/vflow-mcp vflow-prompts templates cctv
-npx -y --package=github:hao11703/vflow-mcp vflow-prompts calc --model ltx-2-5 --seconds 5 --fps 24 --vram 16
-npx -y --package=github:hao11703/vflow-mcp vflow-prompts tools "comfyui" --no-key
+npx -y github:hao11703/vflow-mcp lint "cyberpunk girl in rain, 8K UHD masterpiece --ar 16:9" --model kling-4-5
+npx -y github:hao11703/vflow-mcp search "cctv" --model seedance-2-5 --limit 5
+npx -y github:hao11703/vflow-mcp convert --target ltx-2-5 "0s-4s: Slow push-in. --ar 16:9 --no blur"
+npx -y github:hao11703/vflow-mcp cheatsheet muse-video-2
+npx -y github:hao11703/vflow-mcp templates cctv
+npx -y github:hao11703/vflow-mcp calc --model ltx-2-5 --seconds 5 --fps 24 --vram 16
+npx -y github:hao11703/vflow-mcp tools "comfyui" --no-key
 ```
+
+Interactive web equivalents: [Prompt Fixer & 0–100 Scorer](https://vflow.live/tools/prompt-fixer/) · [Downloadable 2026 Prompt Packs](https://vflow.live/packs/)
 
 ---
 

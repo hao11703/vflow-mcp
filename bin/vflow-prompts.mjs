@@ -12,6 +12,7 @@ import {
   convertPromptModel,
   getModelPromptCheatsheet,
   getTrendingPromptTemplates,
+  lintVideoPrompt,
   searchVideoPrompts,
   searchVideoToolsAndSkills,
 } from '../lib/v3-client.mjs';
@@ -54,6 +55,8 @@ if (cmd === 'search') {
     precision: flags.precision || 'fp8',
     gpu_vram_gb: Number(flags.vram) || 16,
   }), null, 2));
+} else if (cmd === 'lint') {
+  console.log(JSON.stringify(lintVideoPrompt({ prompt: pos.join(' '), model: flags.model || 'kling-4-5' }), null, 2));
 } else if (cmd === 'cheatsheet') {
   console.log(JSON.stringify(getModelPromptCheatsheet({ model: pos[0] || flags.model || 'all' }), null, 2));
 } else if (cmd === 'templates') {
@@ -88,13 +91,14 @@ if (cmd === 'search') {
     console.log(`Installed ${installed.length} vflow AI video prompt skills for ${target}:\n` + installed.map((x) => `  - ${x}`).join('\n'));
   }
 } else {
-  console.log(`vflow-prompts CLI v2.0.0 (https://vflow.live/mcp/)
+  console.log(`vflow-prompts CLI v2.2.0 (https://vflow.live/mcp/)
 Usage:
-  npx -y --package=github:hao11703/vflow-mcp vflow-prompts search "<query>" [--model kling-4-5|seedance-2-6|wan-3] [--camera orbit] [--limit 5]
-  npx -y --package=github:hao11703/vflow-mcp vflow-prompts convert --target ltx-2-5 "<prompt text>"
-  npx -y --package=github:hao11703/vflow-mcp vflow-prompts cheatsheet [kling-4-5|seedance-2-6|muse-video-2|wan-3|all]
-  npx -y --package=github:hao11703/vflow-mcp vflow-prompts templates [cctv|commercial|multi-reference|all]
-  npx -y --package=github:hao11703/vflow-mcp vflow-prompts calc --model ltx-2-5 --seconds 5 --fps 24 --vram 16
-  npx -y --package=github:hao11703/vflow-mcp vflow-prompts tools "<query>" [--kind tools|skills|all] [--no-key]
-  npx -y --package=github:hao11703/vflow-mcp vflow-prompts install-skill [--target claude|cursor|codex|antigravity]`);
+  npx -y github:hao11703/vflow-mcp lint "<prompt text>" [--model kling-4-5|seedance-2-6|ltx-2-5|veo-3]
+  npx -y github:hao11703/vflow-mcp search "<query>" [--model kling-4-5|seedance-2-6|wan-3] [--camera orbit] [--limit 5]
+  npx -y github:hao11703/vflow-mcp convert --target ltx-2-5 "<prompt text>"
+  npx -y github:hao11703/vflow-mcp cheatsheet [kling-4-5|seedance-2-6|muse-video-2|wan-3|all]
+  npx -y github:hao11703/vflow-mcp templates [cctv|commercial|multi-reference|all]
+  npx -y github:hao11703/vflow-mcp calc --model ltx-2-5 --seconds 5 --fps 24 --vram 16
+  npx -y github:hao11703/vflow-mcp tools "<query>" [--kind tools|skills|all] [--no-key]
+  npx -y github:hao11703/vflow-mcp install-skill [--target claude|cursor|codex|antigravity]`);
 }

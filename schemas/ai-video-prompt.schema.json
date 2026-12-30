@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/hao11703/vflow-mcp/main/schemas/ai-video-prompt.schema.json",
+  "title": "Open AI Video Prompt Specification (vflow.live 2026–2027)",
+  "description": "Portable, vendor-neutral JSON Schema for structuring, linting, and translating AI video prompts across Kling 4.5, Seedance 2.6/2.5, Wan 3.0 / Happy Wan, Meta Muse Video 2, LTX-2.5, Gemini Omni 1.2 Flash, MAGI-2, MiniMax H3, Google Veo 3, OpenAI Sora 2, and Grok Imagine. Maintained by vflow.live (https://vflow.live/tools/prompt-fixer/).",
+  "type": "object",
+  "required": ["schema_version", "target_model", "subject", "camera"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "target_model": {
+      "type": "string",
+      "enum": [
+        "kling-4-5",
+        "seedance-2-6",
+        "seedance-2-5",
+        "wan-3",
+        "happy-wan",
+        "muse-video-2",
+        "ltx-2-5",
+        "gemini-omni-1-2-flash",
+        "magi-2",
+        "minimax-h3",
+        "veo-3",
+        "sora-2",
+        "grok-imagine"
+      ],
+      "description": "Primary target video generation model."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 140
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "enum": ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"],
+      "default": "16:9"
+    },
+    "duration_sec": {
+      "type": "number",
+      "minimum": 2,
+      "maximum": 60,
+      "description": "Target clip duration in seconds (Kling 4.5 & Wan 3.0 up to 45s; Seedance 2.6 up to 60s; LTX-2.5 up to 20s; Muse Video 2 up to 15s)."
+    },
+    "fps": {
+      "type": "integer",
+      "enum": [16, 24, 25, 30, 60],
+      "default": 24
+    },
+    "subject": {
+      "type": "object",
+      "required": ["description", "action"],
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "description": "Concrete visual identity, wardrobe, materials, and physical scale."
+        },
+        "action": {
+          "type": "string",
+          "minLength": 5,
+          "description": "Primary physical verb, momentum, and secondary motion (cloth, hair, sparks, liquid)."
+        },
+        "expression_or_state": {
+          "type": "string"
+        }
+      }
+    },
+    "setting": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "location": { "type": "string" },
+        "time_of_day": { "type": "string" },
+        "weather_or_atmosphere": { "type": "string" }
+      }
+    },
+    "camera": {
+      "type": "object",
+      "required": ["shot_scale", "movement"],
+      "additionalProperties": false,
+      "properties": {
+        "shot_scale": {
+          "type": "string",
+          "enum": ["extreme-close-up", "close-up", "medium-close-up", "medium-shot", "wide-shot", "extreme-wide", "macro", "overhead-cctv"]
+        },
+        "movement": {
+          "type": "string",
+          "enum": ["static", "tracking", "push-in", "pull-out", "orbit", "dolly", "handheld", "aerial-drone", "crane", "whip-pan", "tilt", "pan", "fpv"]
+        },
+        "lens_mm": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 200
+        },
+        "angle": {
+          "type": "string",
+          "enum": ["eye-level", "low-angle", "high-angle", "dutch-angle", "birds-eye", "pov"]
+        }
+      }
+    },
+    "lighting": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "primary_source": { "type": "string", "description": "Single motivated light source (e.g., golden-hour backlight, sodium streetlamp, softbox key)." },
+        "mood": { "type": "string" },
+        "color_grade": { "type": "string" }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dialogue": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["speaker", "line"],
+            "additionalProperties": false,
+            "properties": {
+              "speaker": { "type": "string" },
+              "tone": { "type": "string" },
+              "line": { "type": "string", "maxLength": 240 }
+            }
+          }
+        },
+        "foley": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Concrete diegetic sound effects (e.g., rain tapping glass, butter sizzle, footsteps on gravel)."
+        },
+        "ambience": { "type": "string" },
+        "music": { "type": "string" }
+      }
+    },
+    "references": {
+      "type": "array",
+      "maxItems": 10,
+      "description": "Multi-reference image/video/audio anchors for Seedance 2.6, Gemini Omni 1.2 Flash, MAGI-2, and Wan 3.0.",
+      "items": {
+        "type": "object",
+        "required": ["slot", "role"],
+        "additionalProperties": false,
+        "properties": {
+          "slot": { "type": "string", "pattern": "^@(Image|Video|Audio)[0-9]+$|^first_frame$|^last_frame$" },
+          "role": { "type": "string", "enum": ["character-identity", "wardrobe", "setting", "style", "prop", "start-keyframe", "end-keyframe", "voice-ref"] },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "beats": {
+      "type": "array",
+      "maxItems": 8,
+      "description": "Optional timestamped shot beats (recommended for Kling 4.5 & Seedance 2.6; flattened to continuous prose for LTX-2.5 & Muse Video 2).",
+      "items": {
+        "type": "object",
+        "required": ["start_sec", "end_sec", "action"],
+        "additionalProperties": false,
+        "properties": {
+          "start_sec": { "type": "number", "minimum": 0 },
+          "end_sec": { "type": "number", "exclusiveMinimum": 0 },
+          "camera_move": { "type": "string" },
+          "action": { "type": "string", "minLength": 5 },
+          "audio_cue": { "type": "string" }
+        }
+      }
+    },
+    "negative_prompt": {
+      "type": "string",
+      "description": "Used as a separate CLIP negative input on Wan 3.0 / LTX-2.5 ComfyUI workflows; omitted on Veo 3."
+    },
+    "comfyui": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": { "type": "integer", "minimum": 256, "maximum": 2048 },
+        "height": { "type": "integer", "minimum": 256, "maximum": 2048 },
+        "frames": { "type": "integer", "minimum": 17, "maximum": 1081 },
+        "stride_rule": { "type": "string", "enum": ["8n+1", "4n+1"] }
+      }
+    },
+    "source_attribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "vflow_url": { "type": "string", "format": "uri" },
+        "creator_url": { "type": "string", "format": "uri" }
+      }
+    }
+  }
+}
