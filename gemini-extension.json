@@ -1,0 +1,15 @@
+{
+  "name": "vflow-video-prompts",
+  "version": "2.4.0",
+  "description": "Zero-API-key MCP server and agent skills over 15,789 verified playable AI video prompts (Kling 4.5, Seedance 2.6, Wan 3.0, Meta Muse Video 2, LTX-2.5, Veo 3, Grok Imagine), cross-model prompt converter, 0-100 prompt linter, and ComfyUI 8n+1/4n+1 frame calculator backed by vflow.live.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "vflow": {
+      "description": "Search 15,789 verified playable AI video prompts, inspect camera/lighting spec sheets, convert cross-model syntax, score prompts (0-100), and compute ComfyUI legal video frames via vflow.live.",
+      "command": "node",
+      "args": [
+        "${extensionPath}/bin/vflow-mcp.mjs"
+      ]
+    }
+  }
+}

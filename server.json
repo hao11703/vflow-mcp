@@ -1,18 +1,18 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.hao11703/vflow-mcp",
-  "description": "Zero-API-key MCP server & CLI over 15,770+ verified playable AI video prompts (Kling 4.5, Seedance 2.6, Wan 3.0, Muse Video 2, LTX-2.5, Veo 3), cross-model prompt converter, and ComfyUI 8n+1/4n+1 frame calculator backed by vflow.live.",
+  "description": "Search 15,789 playable AI video prompts, lint/convert syntax & calc ComfyUI frames via vflow.live.",
   "repository": {
     "url": "https://github.com/hao11703/vflow-mcp",
     "source": "github"
   },
-  "version": "2.3.0",
-  "websiteUrl": "https://vflow.live/mcp/",
+  "version": "2.4.0",
+  "websiteUrl": "https://vflow.live/developers/",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "github:hao11703/vflow-mcp",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "transport": {
         "type": "stdio"
       }

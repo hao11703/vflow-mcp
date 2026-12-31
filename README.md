@@ -13,9 +13,9 @@ Zero-API-key **Model Context Protocol (MCP) server**, **CLI**, **Coding-Agent Pr
 
 ---
 
-## 1. Quick Install — MCP Server (Claude Code / Cursor / Windsurf / Antigravity / ChatGPT)
+## 1. Quick Install — MCP Server (Claude Code / Cursor / Windsurf / Cline / Gemini CLI / Antigravity)
 
-Add to `mcp.json` or `claude_desktop_config.json`:
+Add to `mcp.json`, `cline_mcp_settings.json` (see [`llms-install.md`](llms-install.md)), or `claude_desktop_config.json`:
 
 ```json
 {
@@ -26,6 +26,12 @@ Add to `mcp.json` or `claude_desktop_config.json`:
     }
   }
 }
+```
+
+Or install as a **Gemini CLI Extension** in 1 command (zero API keys, via [`gemini-extension.json`](gemini-extension.json)):
+
+```bash
+gemini extensions install https://github.com/hao11703/vflow-mcp
 ```
 
 ### Available MCP Tools (8) + Resources + Prompts
