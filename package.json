@@ -1,6 +1,6 @@
 {
   "name": "vflow-mcp",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "description": "Zero-API-key MCP server, CLI, Gemini CLI Extension, Agent Skills (Kling 4.5, Seedance 2.6, Muse Video 2, Wan 3.0), & Browser Copilot Userscript for 15,789 verified playable AI video prompts on vflow.live.",
   "type": "module",
   "license": "MIT",

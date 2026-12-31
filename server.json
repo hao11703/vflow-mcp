@@ -6,13 +6,13 @@
     "url": "https://github.com/hao11703/vflow-mcp",
     "source": "github"
   },
-  "version": "2.4.0",
+  "version": "2.4.1",
   "websiteUrl": "https://vflow.live/developers/",
   "packages": [
     {
-      "registryType": "npm",
-      "identifier": "github:hao11703/vflow-mcp",
-      "version": "2.4.0",
+      "registryType": "mcpb",
+      "identifier": "https://raw.githubusercontent.com/hao11703/vflow-mcp/main/dist/vflow-mcp-2.4.1.mcpb",
+      "fileSha256": "9fc10e5f9befc048074593afb9f946b0befd862ecb914ec30a6b8d21d84c5a41",
       "transport": {
         "type": "stdio"
       }
