@@ -11,7 +11,7 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://raw.githubusercontent.com/hao11703/vflow-mcp/main/dist/vflow-mcp-2.4.1.mcpb",
+      "identifier": "https://github.com/hao11703/vflow-mcp/releases/download/v2.4.1/vflow-mcp-2.4.1.mcpb",
       "fileSha256": "9fc10e5f9befc048074593afb9f946b0befd862ecb914ec30a6b8d21d84c5a41",
       "transport": {
         "type": "stdio"
